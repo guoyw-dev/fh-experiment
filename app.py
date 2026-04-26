@@ -58,7 +58,7 @@ if st.button("🚀 开始处理", type="primary"):
     peaks, _ = find_peaks(current, prominence=max(current)*0.05, distance=7)
     filtered_peaks = [p for p in peaks if p > 5 and p < len(current)-5 and current[p] > 0.08*max(current)]
     peak_voltages = voltage[filtered_peaks]
-    peak_currents = current[filtered_peaks]
+    peak_currents = [current[p] for p in filtered_peaks]
     
     ax.plot(peak_voltages, peak_currents, 'ro', markersize=8)
     
